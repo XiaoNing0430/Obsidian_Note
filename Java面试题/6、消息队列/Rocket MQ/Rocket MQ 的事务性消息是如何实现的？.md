@@ -6,6 +6,7 @@ Rocket MQ 的事务性消息是通过 TransactionLinstener 接口实现的
 1. 在发送事务消息时，首先向 Rocket MQ Broker 发送一条 “half消息” （半消息），半消息被存储在 Broker 端的事务消息日志中，但这个消息还不能被消费者消费
 2. 半消息发送成功后，应用程序通过执行本地事务来确定是否要提交该事务消息
 3. 如果本地事务执行成功，就会通知 Rocket MQ Broker 提交该事务消息，使得该消息可以被消费者消费；否则，就会通知 Rocket MQ Broker 回滚该事务消息，该消息被删除，从而保证消息不会被消费者消费
+
 ![[Pasted image 20240422132541.png]]
 即有4个步骤：
 1. 发送半消息。应用程序向 Rocket MQ Broker发送一条半消息，该消息在 Broker 端的事务消息日志中被标记为 “`prepared`” 状态

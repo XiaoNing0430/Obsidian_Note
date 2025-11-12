@@ -5,7 +5,7 @@
 2. 记录 Undo log
 	- 在修改操作执行，InnoDB 会在 undo log 中记录修改前的数据。undo log 的写入最开始写到内存中，然后由1个后台线程定时刷新到磁盘中
 3. 在 buffer pool 中更新
-	- 当执行 update 语句时，InnoDB 会先更新已经读取到 buffer pool 中的数据，而不是直接吸入磁盘。同时，InnoDB 会将修改后的数据页状态设置为 “脏页” （Dirty Page）状态，表示该页已经被修改但尚未写入磁盘
+	- 当执行 update 语句时，InnoDB 会先更新已经读取到 buffer pool 中的数据，而不是直接写入磁盘。同时，InnoDB 会将修改后的数据页状态设置为 “脏页” （Dirty Page）状态，表示该页已经被修改但尚未写入磁盘
 4. 记录 redo log buffer
 	- InnoDB 在 buffer pool 中记录修改操作的同时，InnoDB 会先将修改操作写入到 redo log buffer 中
 5. 提交事务
